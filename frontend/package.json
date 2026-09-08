@@ -5,9 +5,9 @@
   "dependencies": {
     "@heroicons/react": "^2.0.18",
     "@hookform/resolvers": "^3.3.4",
-    "@tremor/react": "^3.11.0",
+    "@tremor/react": "^3.18.7",
     "lucide-react": "^0.325.0",
-    "next": "^14.0.0",
+    "next": "^16.3.4",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-hook-form": "^7.48.2",
@@ -34,6 +34,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "type-check": "tsc --noemit"
+    "lint:fix": "next lint --fix",
+    "type-check": "tsc --noemit",
+    "analyze": "next build --experimental-debug-build-compile-logs"
   }
 }
