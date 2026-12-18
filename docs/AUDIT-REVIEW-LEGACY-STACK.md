@@ -200,8 +200,9 @@ goes to the structured log.
 
 `.github/workflows/ci.yml` ran `npm install`, `npm run typecheck`,
 `npm run content:audit`, `npm run build` — and the repository had no root
-`package.json`. The first step fails, so the workflow never verified anything, and
-the green check next to the commit was never real.
+`package.json`. The first step fails, so the workflow never verified anything. Both pushes to
+`main` — `9f0954a` and `2227837` — show a failed run, which means the repository has
+carried a red CI badge since its second commit and nothing was ever checked.
 
 **Resolved.** A workflow that runs the actual suite: `npm ci`, `npm test`,
 `npm run check:links`, then boots the server and crawls all 151 pages.

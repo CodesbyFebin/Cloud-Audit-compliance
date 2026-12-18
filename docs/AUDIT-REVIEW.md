@@ -102,7 +102,7 @@ The request handler was `async` with no `try/catch` around the database work. A 
 | F-18 | Two 404 documents (`/404.html` and `/404/index.html`) with identical title and description | 2 files | Reported; the duplicate title comes from F-17 |
 | F-19 | 102 pages had no `og:title` — all 100 blog posts, the blog index and the console | 102 pages | Reported (page bytes frozen) |
 | F-20 | 101 blog pages lacked the `<link rel="alternate" type="text/markdown">` that core pages carry | 101 pages | Reported (page bytes frozen) |
-| F-21 | `/blog` is a real indexable page but is missing from `sitemap-core.xml` | 47 core URLs, 50 core pages | Reported (sitemap is generated content) |
+| F-21 | `/blog` is a real indexable page but is missing from `sitemap-core.xml` | 47 core URLs, 50 core pages | **Fixed** — `/blog` added to `sitemap-core.xml` (the sitemap is not one of the frozen pages) |
 | F-22 | `llms.txt` lists 50 URLs; the 100 blog posts are absent | 50 entries | Reported |
 | F-23 | `robots.txt` says `Disallow: /console/` but the console is served at `/console`, which that rule does not match | 1 line | **Fixed at the server level** — `/console` is now also `noindex` in the page head, and `X-Robots-Tag: noindex` is set in the host configs |
 | F-24 | `README.md` promised "50 core + 100 blog" while the sitemaps contained 47 + 100 | 47 + 100 | Corrected in the new README |
