@@ -1,103 +1,75 @@
-# EKS Helm Values for AuditCompliance.cloud
+# Helm values for the AuditCompliance.cloud app on EKS.
+#
+# The previous version of this file provisioned Postgres, Redis and two images
+# (backend + frontend) for a stack that stored its data in a process-local dict.
+# The application is now one process with SQLite on a persistent volume, so this
+# file describes exactly that.
+#
+# Create the secret before installing:
+#   kubectl -n audit-compliance create secret generic audit-app-secret \
+#     --from-literal=ADMIN_TOKEN="$(openssl rand -base64 48)" \
+#     --from-literal=IP_HASH_SALT="$(openssl rand -hex 16)"
 
-# PostgreSQL settings
-postgres:
+replicaCount: 1            # SQLite allows one writer; do not scale horizontally
+
+image:
+  repository: ghcr.io/codesbyfebin/auditcompliance-cloud
+  tag: "2.0.0"
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 3000
+
+ingress:
   enabled: true
-  postgresqlPostgresPassword: "audit-secure-password"
-  postgresqlDatabase: "auditcompliance"
-  postgresqlUsername: "audit_user"
-  service:
-    type: ClusterIP
-    port: 5432
-  persistence:
-    enabled: true
-    size: 10Gi
-    storageClass: "gp2"
+  className: nginx
+  annotations:
+    cert-manager.io/cluster-issuer: "letsencrypt-prod"
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+  hosts:
+    - host: auditcompliance.cloud
+      paths:
+        - path: /
+          pathType: Prefix
+    - host: www.auditcompliance.cloud
+      paths:
+        - path: /
+          pathType: Prefix
+  tls:
+    - secretName: auditcompliance-tls
+      hosts:
+        - auditcompliance.cloud
+        - www.auditcompliance.cloud
 
-# Redis settings
-redis:
+env:
+  NODE_ENV: production
+  PORT: "3000"
+  DB_PATH: /data/app.db
+  SITE_URL: https://www.auditcompliance.cloud
+  TRUST_PROXY: "1"
+  DEMO_MODE: "0"
+
+envFromSecret:
+  name: audit-app-secret      # must provide ADMIN_TOKEN and IP_HASH_SALT
+  keys: [ADMIN_TOKEN, IP_HASH_SALT]
+
+persistence:
   enabled: true
-  auth:
-    enabled: false
-  persistence:
-    enabled: true
-    size: 5Gi
-  service:
-    type: ClusterIP
-    port: 6379
+  size: 5Gi
+  mountPath: /data
+  # storageClassName: gp2
 
-# Backend API settings
-backend:
-  replicaCount: 3
-  image:
-    repository: auditcompliance/backend
-    tag: "latest"
-    pullPolicy: Always
-  service:
-    type: ClusterIP
-    port: 8000
-  ingress:
-    enabled: true
-    className: nginx
-    annotations:
-      kubernetes.io/ingress.class: nginx
-      cert-manager.io/cluster-issuer: "letsencrypt-prod"
-    hosts:
-      - host: auditcompliance.cloud
-        paths:
-          - path: /
-            pathType: Prefix
-    tls:
-      - secretName: auditcompliance-tls
-        hosts:
-          - auditcompliance.cloud
-  env:
-    - name: DATABASE_URL
-      valueFrom:
-        secretKeyRef:
-          name: postgres-postgresql
-          key: postgresql-postgresqlPassword
-    - name: REDIS_URL
-      value: "redis://{{ .Release.Name }}-redis:6379/0"
-    - name: SECRET_KEY
-      valueFrom:
-        secretKeyRef:
-          name: auditcompliance-secrets
-          key: SECRET_KEY
-  resources:
-    limits:
-      cpu: 500m
-      memory: 1Gi
-    requests:
-      cpu: 200m
-      memory: 512Mi
-  autoscaling:
-    enabled: true
-    minReplicas: 2
-    maxReplicas: 10
-    targetCPUUtilizationPercentage: 70
+resources:
+  requests:
+    cpu: 100m
+    memory: 192Mi
+  limits:
+    cpu: "1"
+    memory: 512Mi
 
-# Frontend settings
-frontend:
-  replicaCount: 2
-  image:
-    repository: auditcompliance/frontend
-    tag: "latest"
-    pullPolicy: Always
-  service:
-    type: ClusterIP
-    port: 3000
-  ingress:
-    enabled: true
-    hosts:
-      - host: auditcompliance.cloud
-        paths:
-          - path: /
-            pathType: Prefix
-  resources:
-    limits:
-      cpu: 300m
-      memory: 512Mi
-    requests:
-      cpu: 100m
-      memory: 256Mi
+# Horizontal pod autoscaling is deliberately absent: with SQLite, more replicas
+# means a corrupt database. Move to Postgres first (see ROADMAP.md).
+autoscaling:
+  enabled: false

@@ -1,0 +1,1 @@
+import{readdirSync,readFileSync,statSync}from'fs';import{join}from'path';const w=d=>readdirSync(d).flatMap(f=>{const p=join(d,f);return statSync(p).isDirectory()?w(p):p.endsWith('.md')?[p]:[]});for(const f of w('frontend')){const m=readFileSync(f,'utf8').match(/reviewBy: "([^"]+)"/);if(m&&new Date(m[1])<new Date())console.log('STALE',f,m[1])}console.log('freshness check done')

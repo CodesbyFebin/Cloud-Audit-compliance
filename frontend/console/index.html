@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Console | AuditCompliance.cloud</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/assets/console.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Login gate -->
+<div id="login-view" class="login-wrap" hidden>
+  <form class="login-card" id="login-form" novalidate>
+    <h1>AuditCompliance Console</h1>
+    <p>Enter the admin token to open the workspace. The token stays in this browser tab only.</p>
+    <label for="token">Admin token</label>
+    <input id="token" name="token" type="password" autocomplete="current-password" required
+           aria-describedby="token-help" placeholder="ADMIN_TOKEN">
+    <p id="token-help" class="muted" style="font-size:12px;margin:8px 0 16px">
+      Sent as the <span class="mono">x-admin-token</span> header on every request. Never stored on the server.
+    </p>
+    <p id="login-error" class="toast error" hidden role="alert" style="margin:0 0 14px"></p>
+    <button class="btn primary" type="submit" style="width:100%">Unlock console</button>
+  </form>
+</div>
+
+<!-- App shell -->
+<div id="app-view" class="shell" hidden>
+  <nav class="sidebar" aria-label="Console sections">
+    <div class="brand">AuditCompliance<small>Console</small></div>
+    <div id="nav" role="tablist" aria-orientation="vertical"></div>
+    <div class="spacer"></div>
+    <button class="btn ghost sm" type="button" id="logout">Lock console</button>
+    <footer>
+      <div id="env-line">loading…</div>
+      <div style="margin-top:6px"><a href="/">Back to site</a></div>
+    </footer>
+  </nav>
+
+  <main class="main" id="main" tabindex="-1">
+    <div class="topbar">
+      <h1 id="page-title">Overview</h1>
+      <span class="sub" id="page-sub"></span>
+    </div>
+    <div id="content" aria-live="polite"></div>
+  </main>
+</div>
+
+<div class="toast-region" id="toasts" aria-live="polite" aria-atomic="false"></div>
+
+<dialog id="form-dialog" aria-labelledby="dialog-title">
+  <form id="dialog-form" method="dialog" novalidate>
+    <h2 id="dialog-title">Record</h2>
+    <div id="dialog-fields"></div>
+    <p class="toast error" id="dialog-error" hidden role="alert"></p>
+    <div class="dialog-actions">
+      <button class="btn ghost" type="button" id="dialog-cancel">Cancel</button>
+      <button class="btn primary" type="submit" id="dialog-save">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="/assets/console.js" type="module"></script>
+</body>
+</html>

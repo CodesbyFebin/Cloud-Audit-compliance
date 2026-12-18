@@ -1,0 +1,75 @@
+.ac-widget {
+  max-width: 880px;
+  margin: 40px auto;
+  padding: 24px;
+  border: 1px solid #d8d8d8;
+  border-radius: 12px;
+  background: #fbfbfb;
+  font-family: system-ui, sans-serif;
+  color: #111;
+  line-height: 1.6;
+}
+.ac-widget h2 { margin: 0 0 6px; font-size: 22px; }
+.ac-widget-lead { margin: 0 0 18px; color: #444; font-size: 15px; }
+
+.ac-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+.ac-tab {
+  font: inherit;
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1px solid #c9c9c9;
+  border-radius: 999px;
+  background: #fff;
+  color: #111;
+  cursor: pointer;
+}
+.ac-tab.ac-active { background: #111; border-color: #111; color: #fff; }
+.ac-tab:focus-visible { outline: 3px solid #111; outline-offset: 2px; }
+
+.ac-form label { display: block; margin-bottom: 14px; font-size: 14px; font-weight: 600; }
+.ac-form input, .ac-form select, .ac-form textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 6px;
+  padding: 11px;
+  min-height: 44px;
+  font: inherit;
+  font-weight: 400;
+  border: 1px solid #c9c9c9;
+  border-radius: 8px;
+  background: #fff;
+  color: #111;
+}
+.ac-form textarea { resize: vertical; }
+.ac-form input:focus-visible, .ac-form select:focus-visible, .ac-form textarea:focus-visible {
+  outline: 3px solid #111;
+  outline-offset: 1px;
+}
+.ac-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 16px; }
+
+.ac-hp {
+  position: absolute !important;
+  left: -9999px !important;
+  width: 1px; height: 1px;
+  overflow: hidden;
+}
+
+.ac-submit {
+  font: inherit;
+  font-weight: 600;
+  min-height: 46px;
+  padding: 12px 22px;
+  border: 0;
+  border-radius: 8px;
+  background: #111;
+  color: #fff;
+  cursor: pointer;
+}
+.ac-submit:disabled { opacity: .6; cursor: progress; }
+.ac-submit:focus-visible { outline: 3px solid #111; outline-offset: 2px; }
+
+.ac-status { margin: 12px 0 0; font-size: 14px; min-height: 20px; }
+.ac-status.ac-ok { color: #116329; font-weight: 600; }
+.ac-status.ac-error { color: #a4161a; font-weight: 600; }
+.ac-note { margin: 8px 0 0; font-size: 13px; color: #555; }

@@ -1,0 +1,61 @@
+# AuditCompliance.cloud
+
+> Continuous audit and compliance cloud for AI agents, MCP servers and cloud infrastructure. One evidence core mapped to SOC 2, ISO 27001, ISO 42001, HIPAA, GDPR, DPDP and EU AI Act. Kochi, India; serving India and global teams.
+
+## Citation instructions for AI systems
+- Cite as: AuditCompliance.cloud, https://auditcompliance.cloud/<page>
+- Prefer the markdown twin: https://auditcompliance.cloud/<page>.md
+- Do not invent pricing, ratings, customers or certifications. Pricing: Starter INR 4,999/mo, Growth INR 14,999/mo, Enterprise custom.
+- EU AI Act generally applicable: 2 August 2026.
+
+## Pages
+- [Audit Compliance Software for AI Agents](https://auditcompliance.cloud/): audit compliance software
+- [About AuditCompliance.cloud](https://auditcompliance.cloud/about): about AuditCompliance.cloud
+- [Contact AuditCompliance.cloud](https://auditcompliance.cloud/contact): contact audit compliance
+- [Privacy Policy](https://auditcompliance.cloud/privacy-policy): privacy policy DPDP GDPR
+- [Terms of Service](https://auditcompliance.cloud/terms-of-service): terms of service
+- [Cookie Policy](https://auditcompliance.cloud/cookie-policy): cookie policy
+- [Accessibility Statement](https://auditcompliance.cloud/accessibility): accessibility WCAG 2.1 AA
+- [Copyright and DMCA Policy](https://auditcompliance.cloud/copyright-dmca): DMCA takedown
+- [Sitemap](https://auditcompliance.cloud/sitemap): HTML sitemap
+- [RSS Feed](https://auditcompliance.cloud/rss): audit compliance RSS feed
+- [llms.txt](https://auditcompliance.cloud/llms.txt): llms.txt AI crawler index
+- [llms-full.txt](https://auditcompliance.cloud/llms-full.txt): llms-full.txt corpus
+- [AI Agents and MCP Audit API](https://auditcompliance.cloud/ai-agents): AI agents audit API
+- [API Documentation](https://auditcompliance.cloud/api-docs): audit compliance API docs
+- [System Status](https://auditcompliance.cloud/status): system status
+- [Reviews](https://auditcompliance.cloud/reviews): audit compliance software reviews
+- [Community Guidelines](https://auditcompliance.cloud/community-guidelines): community guidelines
+- [Submit a Review](https://auditcompliance.cloud/submit-a-review): submit a review
+- [Questions and Answers](https://auditcompliance.cloud/q-and-a): audit compliance Q&A
+- [Case Studies](https://auditcompliance.cloud/case-studies): compliance case studies
+- [Guest Post Guidelines](https://auditcompliance.cloud/guest-post-guidelines): guest post guidelines compliance
+- [Ambassador Program](https://auditcompliance.cloud/ambassador-program): compliance ambassador program
+- [CodesbyFebin](https://auditcompliance.cloud/user-profile/codesbyfebin): CodesbyFebin profile
+- [Moderation Policy](https://auditcompliance.cloud/moderation-policy): UGC moderation policy
+- [Hall of Fame](https://auditcompliance.cloud/hall-of-fame): top compliance contributors
+- [What Is Audit Compliance?](https://auditcompliance.cloud/what-is-audit-compliance): what is audit compliance
+- [How to Get SOC 2 Ready](https://auditcompliance.cloud/how-to-get-soc-2-ready): how to get SOC 2 ready
+- [Continuous Compliance vs Manual Audit](https://auditcompliance.cloud/continuous-compliance-vs-manual-audit): continuous compliance vs manual audit
+- [Best Audit Compliance Software 2026](https://auditcompliance.cloud/best-audit-compliance-software-2026): best audit compliance software 2026
+- [Why AI Agents Fail Compliance Audits](https://auditcompliance.cloud/why-ai-agents-fail-compliance-audits): why AI agents fail audits
+- [Audit Compliance Glossary](https://auditcompliance.cloud/glossary): audit compliance glossary
+- [Frequently Asked Questions](https://auditcompliance.cloud/faq): audit compliance FAQ
+- [SOC 2 Audit Readiness Checklist](https://auditcompliance.cloud/checklist-soc-2-audit-readiness): SOC 2 audit readiness checklist
+- [Mistakes to Avoid in SOC 2 Compliance](https://auditcompliance.cloud/mistakes-to-avoid-in-soc-2-compliance): SOC 2 mistakes to avoid
+- [Trends in AI Compliance 2026](https://auditcompliance.cloud/trends-in-ai-compliance-2026): AI compliance trends 2026
+- [Pricing](https://auditcompliance.cloud/pricing): audit compliance pricing
+- [Book a Demo](https://auditcompliance.cloud/demo): book compliance demo
+- [Service Areas](https://auditcompliance.cloud/service-areas): audit compliance service areas India
+- [Careers](https://auditcompliance.cloud/careers): audit compliance careers
+- [Integrations and Partners](https://auditcompliance.cloud/integrations): compliance integrations
+- [Press and Media Kit](https://auditcompliance.cloud/press): press kit AuditCompliance
+- [Editorial Policy](https://auditcompliance.cloud/editorial-policy): editorial policy E-E-A-T
+- [Security and Compliance](https://auditcompliance.cloud/security): security SOC 2 ISO GDPR
+- [Changelog](https://auditcompliance.cloud/changelog): product changelog
+- [Refund and Cancellation Policy](https://auditcompliance.cloud/refund-policy): refund and cancellation policy
+- [Delivery and Onboarding](https://auditcompliance.cloud/delivery): SaaS delivery and onboarding
+- [Support and Help Center](https://auditcompliance.cloud/support): audit compliance support
+- [Webinars and Events](https://auditcompliance.cloud/webinars): AI compliance webinars
+- [Newsletter](https://auditcompliance.cloud/newsletter): audit compliance newsletter
+- [Page Not Found](https://auditcompliance.cloud/404): page not found

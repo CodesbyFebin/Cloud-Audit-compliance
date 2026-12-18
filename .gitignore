@@ -1,19 +1,30 @@
-# Node / Next.js
+# dependencies
 node_modules/
+
+# local environment
+.env
+.env.local
+.env.*.local
+
+# database
+backend/data/*.db
+backend/data/*.db-wal
+backend/data/*.db-shm
+
+# build output
 .next/
 out/
-frontend/.env*.local
+dist/
 
-# Python
+# legacy Python stack (kept for reference only)
 __pycache__/
 *.pyc
 .venv/
 venv/
-backend/.env
 
-# OS
+# tooling
+shots/
+npm-debug.log*
 .DS_Store
-
-# Editor
 .vscode/
 .idea/

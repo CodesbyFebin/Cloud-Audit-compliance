@@ -1,0 +1,25 @@
+# The site and the API run from one Node process (backend/server.js), so Netlify
+# should either proxy to that process or publish frontend/ as static hosting and
+# point the forms at the API host.
+[build]
+  publish = "frontend"
+  command = "echo 'static export: nothing to build'"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "DENY"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=()"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, immutable"
+
+[[headers]]
+  for = "/console"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"

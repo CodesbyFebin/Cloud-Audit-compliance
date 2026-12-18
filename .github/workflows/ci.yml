@@ -1,20 +1,66 @@
 name: CI
+
 on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
+
 permissions:
   contents: read
+
 jobs:
   verify:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
         with:
           node-version: 20
           cache: npm
-      - run: npm install
-      - run: npm run typecheck
-      - run: npm run content:audit
-      - run: npm run build
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run the test suite
+        run: npm test
+
+      - name: Audit links, assets and sitemap coverage
+        run: npm run check:links
+
+      - name: Boot the app and crawl every page
+        env:
+          ADMIN_TOKEN: ci-token-0123456789-abcdefghij
+          IP_HASH_SALT: ci-salt
+          LOG_LEVEL: warn
+          PORT: "3000"
+        run: |
+          node backend/server.js &
+          for i in $(seq 1 60); do
+            if curl -sf http://127.0.0.1:3000/api/health > /dev/null; then break; fi
+            sleep 0.5
+          done
+          curl -sf http://127.0.0.1:3000/api/health
+          node scripts/check-pages.mjs http://127.0.0.1:3000
+
+      - name: Smoke test the running instance
+        env:
+          ADMIN_TOKEN: ci-token-0123456789-abcdefghij
+          BASE: http://127.0.0.1:3000
+        run: npm run smoke
+
+      - name: Confirm the production auth guard fails closed
+        run: |
+          # With NODE_ENV=production and no ADMIN_TOKEN the process must refuse to start.
+          if NODE_ENV=production ADMIN_TOKEN= node backend/server.js; then
+            echo "::error::server started in production without ADMIN_TOKEN"
+            exit 1
+          else
+            echo "server correctly refused to start without a token"
+          fi
+
+      - name: Build the container image
+        run: docker build -t auditcompliance-cloud:ci .
