@@ -40,6 +40,8 @@ function resolves(href) {
 const brokenLinks = new Map();
 const missingAssets = new Map();
 const twinMissing = [];
+const twinKnown = [];
+const KNOWN_NO_TWIN = new Set(['console/index.html', 'blog/index.html']);
 const noOg = [];
 const dupTitles = new Map();
 const dupDescs = new Map();
@@ -63,9 +65,15 @@ for (const file of html) {
     }
   }
 
+  // /console is a noindex app shell and /blog is an index of posts; neither has a
+  // markdown twin. Both are documented content gaps, so they are reported as
+  // warnings rather than failing the build.
   if (!r.endsWith('404.html')) {
     const twin = r === 'index.html' ? 'index.md' : r.replace(/\/index\.html$/, '.md');
-    if (!fs.existsSync(path.join(FE, twin))) twinMissing.push(r);
+    if (!fs.existsSync(path.join(FE, twin))) {
+      if (KNOWN_NO_TWIN.has(r)) twinKnown.push(r);
+      else twinMissing.push(r);
+    }
   }
 
   if (!/property="og:title"/.test(src)) noOg.push(r);
@@ -96,6 +104,7 @@ const report = {
   brokenLinks: [...brokenLinks].map(([href, pagesList]) => ({ href, pages: pagesList.length, sample: pagesList.slice(0, 3) })),
   missingAssets: [...missingAssets].map(([p, n]) => ({ path: p, referencedBy: n })),
   missingMarkdownTwin: twinMissing,
+  knownMarkdownTwinGaps: twinKnown,
   pagesMissingOgTitle: noOg.length,
   duplicateTitles: [...dupTitles].filter(([t, n]) => t && n > 1).map(([t, n]) => ({ title: t, count: n })),
   duplicateDescriptions: [...dupDescs].filter(([d, n]) => d && n > 1).length,
@@ -109,4 +118,9 @@ const failures =
   report.missingAssets.length +
   report.missingMarkdownTwin.length +
   report.pagesNotInSitemap.length;
+
+if (report.knownMarkdownTwinGaps.length) {
+  console.log(`\nknown gaps (not failures): ${report.knownMarkdownTwinGaps.join(', ')} have no markdown twin`);
+}
+console.log(failures ? `\n${failures} problem(s) found` : '\nlink audit clean');
 process.exitCode = failures ? 1 : 0;
