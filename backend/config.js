@@ -37,6 +37,14 @@ if (isProd && adminToken.length < 24) {
   process.exit(1);
 }
 
+const ipSalt = (env.IP_HASH_SALT || '').trim();
+if (isProd && ipSalt.length < 16) {
+  // A fixed default salt makes stored IP hashes reversible by brute force, which
+  // defeats the point of pseudonymising them.
+  console.error('[config] FATAL: IP_HASH_SALT must be set to at least 16 characters when NODE_ENV=production.');
+  process.exit(1);
+}
+
 export const config = {
   env: env.NODE_ENV || 'development',
   isProd,
@@ -49,7 +57,7 @@ export const config = {
   siteUrl: (env.SITE_URL || 'https://auditcompliance.cloud').replace(/\/$/, ''),
   adminToken,
   // Salt used to pseudonymise IPs before they are written to the database.
-  ipSalt: env.IP_HASH_SALT || 'auditcompliance-dev-salt',
+  ipSalt: ipSalt || 'auditcompliance-dev-salt',
   dbPath: env.DB_PATH ? path.resolve(ROOT, env.DB_PATH) : path.join(ROOT, 'backend', 'data', 'app.db'),
   frontendDir: path.join(ROOT, 'frontend'),
   corsOrigins: list(env.CORS_ORIGINS, []),

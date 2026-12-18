@@ -137,8 +137,10 @@ Three things that matter on a shared host:
   without one it binds `127.0.0.1` only, so a missing token makes the app
   unreachable instead of open. In production it refuses to start at all without a
   token.
-- **Set `NODE_ENV=production`.** That is what enforces the token requirement,
-  enables HSTS and hides internal error details.
+- **Set `NODE_ENV=production`.** That is what enforces the token and salt
+  requirements, enables HSTS and hides internal error details. Without
+  `IP_HASH_SALT` the process refuses to start, because a fixed default salt makes
+  the stored IP hashes reversible.
 
 After the first deploy, check `/api/health` and then open `/console`.
 
