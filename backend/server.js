@@ -14,8 +14,12 @@ const server = app.listen(config.port, config.host, () => {
     db: config.dbPath,
     version: config.version,
   });
-  if (!config.adminToken && !config.isProd) {
-    logger.warn('admin_token_unset', { message: 'API is open in development. Set ADMIN_TOKEN in .env for parity with production.' });
+  if (!config.adminToken) {
+    logger.warn('admin_token_unset', {
+      message: 'No ADMIN_TOKEN: the API is open and this process is bound to loopback only. ' +
+        'Set ADMIN_TOKEN and NODE_ENV=production before exposing it.',
+      boundTo: config.host,
+    });
   }
 });
 

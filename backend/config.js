@@ -41,7 +41,10 @@ export const config = {
   env: env.NODE_ENV || 'development',
   isProd,
   port: int(env.PORT, 3000),
-  host: env.HOST || '0.0.0.0',
+  // Never expose an unauthenticated API on a public interface: without a token the
+  // process binds to loopback only, so a misconfigured deploy is unreachable
+  // rather than open.
+  host: env.HOST || (adminToken ? '0.0.0.0' : '127.0.0.1'),
   trustProxy: env.TRUST_PROXY ?? (isProd ? '1' : 'loopback'),
   siteUrl: (env.SITE_URL || 'https://auditcompliance.cloud').replace(/\/$/, ''),
   adminToken,

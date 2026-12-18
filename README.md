@@ -46,6 +46,7 @@ Verify it:
 npm test               # 44 tests, spawns its own server and temporary database
 npm run check:pages    # crawls all 151 pages over HTTP: byte-identity + markdown twins
 npm run check:links    # offline audit: broken links, missing assets, sitemap drift
+npm run build          # verifies the deployable files; there is nothing to compile
 npm run smoke          # hits a running instance, including auth expectations
 ```
 
@@ -98,6 +99,48 @@ docker compose up -d --build
 Kubernetes manifests and an nginx config are in `infrastructure/`. Static-only
 hosts (Vercel, Netlify, Cloudflare Pages) can publish `frontend/` with the API
 deployed separately, using `CORS_ORIGINS`.
+
+### Hostinger (Node.js app)
+
+There is no compilation step, so the build command only verifies that the files
+are present. In hPanel, set:
+
+| Setting | Value |
+| --- | --- |
+| Framework / runtime | Node.js 20, Express |
+| Build command | `npm run build` |
+| Start command | `npm start` (equivalently `node backend/server.js`) |
+| Entry file | `backend/server.js` |
+| Output directory | leave empty: the server serves `frontend/` itself |
+
+Environment variables, all required in production:
+
+```
+NODE_ENV=production
+ADMIN_TOKEN=<48+ random characters>
+IP_HASH_SALT=<any long random string>
+DB_PATH=/home/<user>/domains/auditcompliance.cloud/data/app.db
+```
+
+Generate the token with:
+
+```bash
+node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"
+```
+
+Three things that matter on a shared host:
+
+- **`DB_PATH` must point outside the release folder.** Hostinger recreates the
+  build directory on deploy; a database inside it is lost on the next push. Point
+  it at a directory that persists and is writable by the app user.
+- **Do not set `HOST`.** With `ADMIN_TOKEN` present the server binds `0.0.0.0`;
+  without one it binds `127.0.0.1` only, so a missing token makes the app
+  unreachable instead of open. In production it refuses to start at all without a
+  token.
+- **Set `NODE_ENV=production`.** That is what enforces the token requirement,
+  enables HSTS and hides internal error details.
+
+After the first deploy, check `/api/health` and then open `/console`.
 
 Back up the database with `sqlite3 backend/data/app.db ".backup '/backup/app-$(date +%F).db'"`.
 WAL mode is on, so copy with `.backup`, not `cp`.
